@@ -1,5 +1,9 @@
 # Moniulotteisuuden haasteet tilastollisessa testauksessa ja regressiossa
 
+::: {.revision-notice}
+**Luku odottaa päivitystä.** Tätä lukua päivitetään vielä ennen kuin se käsitellään kurssilla.
+:::
+
 Yhä moniulotteisempia havaintoaineistoja esiintyy monilla tilastotieteen ja kauppatieteiden aloilla. Intuitiivisesti voidaan ajatella, että mitä enemmän dataa on sitä parempi. Kuitenkin monen muuttujan tilastollisiin analyyseihin liittyy omat sudenkuoppansa.
 
 Esimerkiksi joissain tilanteissa haluamme suorittaa useamman tilastollisen testin samalle havaintoaineistolle, mitä kutsutaan monitestaukseksi. Monitestaukseen liittyviä haasteita käsitellään luvussa \@ref(sec:multiple). Toisaalta usein lineaarisessa regressiossa, jos dataa on useista selittäjistä^[Käytännön data-analyyseissä mahdollisia selittäjäkandidaatteja voi olla esimerkiksi jopa satoja.], niin vain oleelliset selittäjät halutaan valita lopulliseen malliin. Muuttujanvalintastrategioita esitellään luvuissa \@ref(sec:selection) ja \@ref(sec:ridge).

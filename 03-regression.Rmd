@@ -1,5 +1,9 @@
 # Moniulotteinen lineaarinen regressio
 
+::: {.revision-notice}
+**Luku odottaa päivitystä.** Tätä lukua päivitetään vielä ennen kuin se käsitellään kurssilla.
+:::
+
 (ref:regression) Kolmen kaksiulotteisen havaintoaineiston hajontakuviot. Hajontakuvioiden muotojen perusteilla selitettävän muuttujan ja selittävän muuttujan riippuvuus on erilainen jokaisessa tapauksessa. Vasemmalla riippuvuus lineaarinen, keskellä neliöllinen ja oikealla eksponentiaalinen.
 
 (ref:height-scatter) Hajontakuvio muuttujista `TotalHeight` ja `ArmLength`.

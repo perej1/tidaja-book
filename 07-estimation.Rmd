@@ -1,5 +1,9 @@
 # Estimoinnista
 
+::: {.revision-notice}
+**Luku odottaa päivitystä.** Tätä lukua päivitetään vielä ennen kuin se käsitellään kurssilla.
+:::
+
 Kurssilla *Tilastotieteen perusteet* esiteltiin tilastollisen estimoinnin peruskäsitteitä ja ideaa. On siis tavallista olettaa, että data noudattaa jotain tilastollista mallia, joka riippuu parametri(vektorista) $\theta_0$. Alla on kaksi esimerkkiä tilastollisista malleista.
 
 - Verkkokaupan ostotapahtumien aikavali on satunnainen mutta noudattaa eksponenttijakaumaa parametrilla $\theta_0 = \lambda_0$.

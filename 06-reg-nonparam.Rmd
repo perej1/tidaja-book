@@ -1,5 +1,9 @@
 # Epäparametrisia tilastollisia menetelmiä lineaariselle regressiolle
 
+::: {.revision-notice}
+**Luku odottaa päivitystä.** Tätä lukua päivitetään vielä ennen kuin se käsitellään kurssilla.
+:::
+
 Luvussa \@ref(sec:regtesting) käsittelimme tilastollisia testejä liittyen lineaariseen regressiomalliin
 \begin{equation}
   (\#eq:linearnonparam)

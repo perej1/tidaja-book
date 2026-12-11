@@ -1,5 +1,9 @@
 # Epäparametrisia tilastollisia testejä
 
+::: {.revision-notice}
+**Luku odottaa päivitystä.** Tätä lukua päivitetään vielä ennen kuin se käsitellään kurssilla.
+:::
+
 Sekä *Tilastotieteen perusteissa* että tällä kurssilla ollaan tähän asti keskitytty parametrisiin tilastollisiin testeihin. Parametrisissa tilastollisissa testeissä oletetaan, että satunnaisotos $X_1, X_2, \ldots, X_n$ noudattaa jotain tunnettua jakaumaa $F_{\boldsymbol\theta}(x) = \mathbb{P}(X\leq x)$, jossa parametrivektori $\boldsymbol\theta\in\mathbb{R}^d$ määrittää jakauman $F_{\boldsymbol\theta}$. Esimerkiksi jos oletetaan että satunnaisotos ollaan generoitu normaalijakaumasta $N(\mu, \sigma^2)$, niin $\boldsymbol\theta = (\mu, \sigma^2)^T\in\mathbb{R}^d$ ja voimme testata nollahypoteesia $H_0: \mu = \mu_0$ vaihtoehtoista hypoteesia $H_1: \mu \neq \mu_0$ vastaan t-testin avulla.
 
 Aina emme kuitenkaan tiedä datan generoivaa jakaumaa. Eli emme voi olettaa datan tulevan normaalijakaumasta, tasajakaumasta, eksponenttijakaumasta tai mistä tahansa muusta jakaumasta. Yllättävää kyllä, myös tämäntyyppisiin tilanteisiin on olemassa tilastollisia testejä. Epäparametriset (eng: *nonparametric*) testit, joita käsitellään tässä luvussa, eivät oleta datan tulevan mistään tietystä jakaumasta.
