@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 7 Estimoinnista | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 7 Estimoinnista | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 7 Estimoinnista | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -294,7 +293,7 @@ jossa <span class="math inline">\(\theta_0 = \left(\beta_0, \beta_1, \beta_2\rig
 Tällöin datan <code>x</code> perusteella haluamme estimoida tuntemattoman parametrivektorin <span class="math inline">\(\theta_0 = (\mu_0, \sigma_0^2)\)</span>. Voisiko parametrivektori olla <span class="math inline">\(\theta_0 = (3, 1)\)</span>, <span class="math inline">\(\theta_0 = (3, 3)\)</span> tai <span class="math inline">\(\theta_0 = (4, 1)\)</span>? Vastausta edellä olevaan kysymykseen voidaan arvioida visuaalisesti kuvan <a href="estimoinnista.html#fig:mlenormal">7.1</a> avulla.</p>
 
 <div class="figure"><span style="display:block;" id="fig:mlenormal"></span>
-<img src="tidaja-book_files/figure-html/mlenormal-1.png" alt="Rastit \(x\)-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten normaalijakaumien tiheysfunktioita (sininen kiinteä viiva: \((\mu, \sigma^2) = (3, 1)\), punainen katkoviiva: \((\mu, \sigma^2) = (3, 3)\) ja musta pisteviiva: \((\mu, \sigma^2) = (4, 1)\))." width="672" />
+<img src="07-estimation_files/figure-html/mlenormal-1.png" alt="Rastit \(x\)-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten normaalijakaumien tiheysfunktioita (sininen kiinteä viiva: \((\mu, \sigma^2) = (3, 1)\), punainen katkoviiva: \((\mu, \sigma^2) = (3, 3)\) ja musta pisteviiva: \((\mu, \sigma^2) = (4, 1)\))." width="672" />
 <p class="caption">
 Kuva 7.1: Rastit <span class="math inline">\(x\)</span>-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten normaalijakaumien tiheysfunktioita (sininen kiinteä viiva: <span class="math inline">\((\mu, \sigma^2) = (3, 1)\)</span>, punainen katkoviiva: <span class="math inline">\((\mu, \sigma^2) = (3, 3)\)</span> ja musta pisteviiva: <span class="math inline">\((\mu, \sigma^2) = (4, 1)\)</span>).
 </p>
@@ -312,7 +311,7 @@ Kuva 7.1: Rastit <span class="math inline">\(x\)</span>-akselilla kuvaavat havai
 Datan <code>x</code> perusteella haluamme estimoida tuntemattoman parametrin <span class="math inline">\(\theta_0 = \lambda_0\)</span>. Voisiko parametri olla <span class="math inline">\(\lambda_0 = 0.2\)</span>, <span class="math inline">\(\lambda_0 = 1\)</span> tai <span class="math inline">\(\lambda_0 = 0.5\)</span>? Vastausta edellä olevaan kysymykseen voidaan arvioida visuaalisesti kuvan <a href="estimoinnista.html#fig:mlexp">7.2</a> avulla.</p>
 
 <div class="figure"><span style="display:block;" id="fig:mlexp"></span>
-<img src="tidaja-book_files/figure-html/mlexp-1.png" alt="Rastit \(x\)-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten eksponenttijakaumien tiheysfunktioita (sininen kiinteä viiva: \(\lambda = 0.2\), punainen katkoviiva: \(\lambda = 1\) ja musta pisteviiva: \(\lambda = 0.5\))." width="672" />
+<img src="07-estimation_files/figure-html/mlexp-1.png" alt="Rastit \(x\)-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten eksponenttijakaumien tiheysfunktioita (sininen kiinteä viiva: \(\lambda = 0.2\), punainen katkoviiva: \(\lambda = 1\) ja musta pisteviiva: \(\lambda = 0.5\))." width="672" />
 <p class="caption">
 Kuva 7.2: Rastit <span class="math inline">\(x\)</span>-akselilla kuvaavat havaintoja. Käyrät kuvaavat erilaisten eksponenttijakaumien tiheysfunktioita (sininen kiinteä viiva: <span class="math inline">\(\lambda = 0.2\)</span>, punainen katkoviiva: <span class="math inline">\(\lambda = 1\)</span> ja musta pisteviiva: <span class="math inline">\(\lambda = 0.5\)</span>).
 </p>
@@ -374,7 +373,7 @@ Näin määritettyä suuretta <span class="math inline">\(\hat\theta\)</span> ku
 <pre><code>## [1] 2.798059e-11</code></pre>
 Haluamme kuitenkin löytää sen arvon, jolla uskottavuusfunktio saavuttaa maksiminsa. Tätä varten piirretään käyrä uskottavuusfunktiosta ja merkataan uskottavuusfunktion maksimikohta. Kuvan <a href="estimoinnista.html#fig:mle">7.3</a> perusteella suurimman uskottavuuden estimaatti on noin <span class="math inline">\(\hat\lambda \approx 0.8\)</span>. Eli estimoimme keskimääräiseksi odotusajaksi <span class="math inline">\(1/\hat\lambda \approx 1.3\)</span> sekuntia datan perusteella.
 <div class="figure"><span style="display:block;" id="fig:mle"></span>
-<img src="tidaja-book_files/figure-html/mle-1.png" alt="Katkoviivalla kuvattu käyrä antaa 7.1 dataa x vastaavan uskottavuusfunktion, kun oletetaan datan noudattavan eksponenttijakaumaa. Punainen pystyviiva on piirretty uskottavuusfunktion \(L(\lambda; \overrightarrow{x})\) maksimin kohdalle." width="672" />
+<img src="07-estimation_files/figure-html/mle-1.png" alt="Katkoviivalla kuvattu käyrä antaa 7.1 dataa x vastaavan uskottavuusfunktion, kun oletetaan datan noudattavan eksponenttijakaumaa. Punainen pystyviiva on piirretty uskottavuusfunktion \(L(\lambda; \overrightarrow{x})\) maksimin kohdalle." width="672" />
 <p class="caption">
 Kuva 7.3: Katkoviivalla kuvattu käyrä antaa <a href="estimoinnista.html#exm:mleidea">7.1</a> dataa <code>x</code> vastaavan uskottavuusfunktion, kun oletetaan datan noudattavan eksponenttijakaumaa. Punainen pystyviiva on piirretty uskottavuusfunktion <span class="math inline">\(L(\lambda; \overrightarrow{x})\)</span> maksimin kohdalle.
 </p>
@@ -447,7 +446,7 @@ Eli vinous on satunnaismuuttujan <span class="math inline">\(X\)</span> momentti
 
 Kuvassa <a href="estimoinnista.html#fig:skew">7.4</a> näkyy esimerkit symmetrisestä, oikealle vinosta ja vasemmalle vinosta jakaumasta.
 <div class="figure"><span style="display:block;" id="fig:skew"></span>
-<img src="tidaja-book_files/figure-html/skew-1.png" alt="Musta kiinteä käyrä on erään symmetrisen jakauman (\(\gamma_1 = 0\)) tiheysfunktio, punainen katkoviivakäyrä on erään oikealle vinon jakauman (\(\gamma_1 &gt; 0\)) tiheysfunktio ja sininen pisteviivakäyrä on erään vasemmalle vinon jakauman (\(\gamma_1 &lt; 0\)) tiheysfunktio." width="672" />
+<img src="07-estimation_files/figure-html/skew-1.png" alt="Musta kiinteä käyrä on erään symmetrisen jakauman (\(\gamma_1 = 0\)) tiheysfunktio, punainen katkoviivakäyrä on erään oikealle vinon jakauman (\(\gamma_1 &gt; 0\)) tiheysfunktio ja sininen pisteviivakäyrä on erään vasemmalle vinon jakauman (\(\gamma_1 &lt; 0\)) tiheysfunktio." width="672" />
 <p class="caption">
 Kuva 7.4: Musta kiinteä käyrä on erään symmetrisen jakauman (<span class="math inline">\(\gamma_1 = 0\)</span>) tiheysfunktio, punainen katkoviivakäyrä on erään oikealle vinon jakauman (<span class="math inline">\(\gamma_1 &gt; 0\)</span>) tiheysfunktio ja sininen pisteviivakäyrä on erään vasemmalle vinon jakauman (<span class="math inline">\(\gamma_1 &lt; 0\)</span>) tiheysfunktio.
 </p>
@@ -470,7 +469,7 @@ Myös huipukkuus on satunnaismuuttujan <span class="math inline">\(X\)</span> mo
 <p>Hyvä vertailukohta-arvo huipukkuudelle on 3, koska normaalijakaumalle <span class="math inline">\(\gamma_2 = 3\)</span>. Jos <span class="math inline">\(\gamma_2 &lt; 3\)</span>, niin jakauman hännät ovat kevyemmät kuin normaalijakauman. Jos <span class="math inline">\(\gamma_2 &gt; 3\)</span>, niin jakauman hännät ovat paksummat kuin normaalijakauman<a href="#fn21" class="footnote-ref" id="fnref21"><sup>21</sup></a>. Kuvassa <a href="estimoinnista.html#fig:kurt">7.5</a> näkyy normaalijakauma, normaalijakaumaa kevythäntäisempi jakauma ja normaalijakaumaa paksuhäntäisempi jakauma.</p>
 
 <div class="figure"><span style="display:block;" id="fig:kurt"></span>
-<img src="tidaja-book_files/figure-html/kurt-1.png" alt="Musta kiinteä käyrä on erään normaalijakauman (\(\gamma_2 = 3\)) tiheysfunktio, punainen katkoviivakäyrä on paksuhäntäisen jakauman (\(\gamma_2 &gt; 3\)) tiheysfunktio ja sininen pisteviivakäyrä on erään kevythäntäisen jakauman (\(\gamma_2 &lt; 3\)) tiheysfunktio." width="672" />
+<img src="07-estimation_files/figure-html/kurt-1.png" alt="Musta kiinteä käyrä on erään normaalijakauman (\(\gamma_2 = 3\)) tiheysfunktio, punainen katkoviivakäyrä on paksuhäntäisen jakauman (\(\gamma_2 &gt; 3\)) tiheysfunktio ja sininen pisteviivakäyrä on erään kevythäntäisen jakauman (\(\gamma_2 &lt; 3\)) tiheysfunktio." width="672" />
 <p class="caption">
 Kuva 7.5: Musta kiinteä käyrä on erään normaalijakauman (<span class="math inline">\(\gamma_2 = 3\)</span>) tiheysfunktio, punainen katkoviivakäyrä on paksuhäntäisen jakauman (<span class="math inline">\(\gamma_2 &gt; 3\)</span>) tiheysfunktio ja sininen pisteviivakäyrä on erään kevythäntäisen jakauman (<span class="math inline">\(\gamma_2 &lt; 3\)</span>) tiheysfunktio.
 </p>

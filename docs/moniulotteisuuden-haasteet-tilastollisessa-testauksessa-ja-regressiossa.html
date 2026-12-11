@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 9 Moniulotteisuuden haasteet tilastollisessa testauksessa ja regressiossa | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 9 Moniulotteisuuden haasteet tilastollisessa testauksessa ja regressiossa | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 9 Moniulotteisuuden haasteet tilastollisessa testauksessa ja regressiossa | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -320,7 +319,7 @@ div.csl-indent {
 <span id="cb298-2"><a href="moniulotteisuuden-haasteet-tilastollisessa-testauksessa-ja-regressiossa.html#cb298-2" tabindex="-1"></a><span class="fu">boxplot</span>(weight <span class="sc">~</span> factory, <span class="at">data =</span> choco_mod, <span class="at">xlab =</span> <span class="cn">NA</span>, <span class="at">ylab =</span> <span class="st">&quot;Weight&quot;</span>,</span>
 <span id="cb298-3"><a href="moniulotteisuuden-haasteet-tilastollisessa-testauksessa-ja-regressiossa.html#cb298-3" tabindex="-1"></a>        <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:chocobox"></span>
-<img src="tidaja-book_files/figure-html/chocobox-1.png" alt="Tehtaiden otoksia vastaavat laatikkokuviot." width="672" />
+<img src="09-mulvar_files/figure-html/chocobox-1.png" alt="Tehtaiden otoksia vastaavat laatikkokuviot." width="672" />
 <p class="caption">
 Kuva 9.1: Tehtaiden otoksia vastaavat laatikkokuviot.
 </p>
@@ -662,7 +661,7 @@ jossa <span class="math inline">\(\boldsymbol I\)</span> on <span class="math in
 <p>Seuraavaksi voimme piirtää eräänlaisen “oletuskuvan” liittyen muuttujaan <code>cars_ridge</code> funktiolla <code>plot()</code>. Kuvan <a href="moniulotteisuuden-haasteet-tilastollisessa-testauksessa-ja-regressiossa.html#fig:ridge">9.2</a> alemmalla <span class="math inline">\(x\)</span>-akselilla parametrin <span class="math inline">\(\lambda\)</span> arvo pienenee vasemmalta oikealle. Kertoimien estimaattien arvot näkyvät <span class="math inline">\(y\)</span>-akselilla. Eli vasemmalla sakottaminen on ankaraa ja kaikkien kertoimien estimaatit ovat lähellä nollaa. Mentäessä oikealle estimaattien arvot lähenevät pienimmän neliösumman estimaatteja. Huomaa, että <span class="math inline">\(x\)</span>-akselin <span class="math inline">\(\lambda\)</span> arvoille ollaan tehty <span class="math inline">\(\log\)</span>-muunnos kuvaajan lukemisen helpottamiseksi. Argumentti <code>label = TRUE</code> merkitsee selittäjiä vastaavat käyrät muuttujan <code>x</code> sarakkeiden järjestyksen mukaan. Eli <code>1 = cyl</code>, <code>2 = disp</code>, …, <code>6 = qsec</code>. Ylemmän <span class="math inline">\(x\)</span>-akselin luvuilla <span class="math inline">\(6\)</span> ei ole mitään tärkeää merkitystä tässä tapauksessa. Dokumentaation luokan <code>glmnet</code> olion kuvaajan piirtämiseen löydät komennolla <code>?plot.glmnet</code>.</p>
 <div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="moniulotteisuuden-haasteet-tilastollisessa-testauksessa-ja-regressiossa.html#cb312-1" tabindex="-1"></a><span class="fu">plot</span>(cars_ridge, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">ylab =</span> <span class="st">&quot;Kertoimet&quot;</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:ridge"></span>
-<img src="tidaja-book_files/figure-html/ridge-1.png" alt="Harjanneregression kertoimien arvot eri parametrin \(\lambda\) arvoilla." width="672" />
+<img src="09-mulvar_files/figure-html/ridge-1.png" alt="Harjanneregression kertoimien arvot eri parametrin \(\lambda\) arvoilla." width="672" />
 <p class="caption">
 Kuva 9.2: Harjanneregression kertoimien arvot eri parametrin <span class="math inline">\(\lambda\)</span> arvoilla.
 </p>
@@ -671,16 +670,16 @@ Kuva 9.2: Harjanneregression kertoimien arvot eri parametrin <span class="math i
 </div>
 <p>Viimeiseksi huomautamme, että harjanneregressio on vain yksi monista sääntelymenetelmistä.</p>
 <div class="proposition">
-<p><span id="prp:unlabeled-div-54" class="proposition"><strong>Huomautus 9.3  (Sääntely) </strong></span>Sääntely (eng: <em>regularization</em>) viittaa tilastotieteen kontekstissa yleensä tapoihin estää mallin ylisovittamista. Esimerkiksi lineaarisille malleille on harjanneregression lisäksi muitakin sääntelymenetelmiä kuten LASSO. Sääntelymenetelmistä lineaarisille malleille voit lukea lisää kirjan <em>The Elements of Statistical Learning</em> luvusta 3 <span class="citation">(<a href="#ref-hastie2009">Hastie, Tibshirani, and Friedman 2009</a>)</span>.</p>
+<p><span id="prp:unlabeled-div-54" class="proposition"><strong>Huomautus 9.3  (Sääntely) </strong></span>Sääntely (eng: <em>regularization</em>) viittaa tilastotieteen kontekstissa yleensä tapoihin estää mallin ylisovittamista. Esimerkiksi lineaarisille malleille on harjanneregression lisäksi muitakin sääntelymenetelmiä kuten LASSO. Sääntelymenetelmistä lineaarisille malleille voit lukea lisää kirjan <em>The Elements of Statistical Learning</em> luvusta 3 <span class="citation">(<a href="#ref-hastie2009">Hastie et al. 2009</a>)</span>.</p>
 <p>Lisäksi sääntelyä käytetään muidenkin tilastollisten mallien yhteyksissä. Esimerkiksi neuroverkkojen ylisovittamisen estämisessä sääntely on elintärkeää.</p>
 </div>
 
 </div>
 </div>
 <h3>Lähteet<a href="lähteet.html#l%C3%A4hteet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-hastie2009" class="csl-entry">
-Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em>. 2nd ed. Springer Series in Statistics. New York: Springer.
+Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em>. 2nd ed. Springer Series in Statistics. Springer.
 </div>
 </div>
 <div class="footnotes">

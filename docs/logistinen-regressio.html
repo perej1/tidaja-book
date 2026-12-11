@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 8 Logistinen regressio | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 8 Logistinen regressio | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 8 Logistinen regressio | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -322,7 +321,7 @@ Lineaarinen malli siis kertoo, miten selviytymistodennäköisyys <span class="ma
 <span id="cb279-4"><a href="logistinen-regressio.html#cb279-4" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">a =</span> linear_prob_model<span class="sc">$</span>coefficients[<span class="dv">1</span>],</span>
 <span id="cb279-5"><a href="logistinen-regressio.html#cb279-5" tabindex="-1"></a>       <span class="at">b =</span> linear_prob_model<span class="sc">$</span>coefficients[<span class="dv">2</span>])</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:linearprob"></span>
-<img src="tidaja-book_files/figure-html/linearprob-1.png" alt="Lineaarisen mallin \(p_i = \beta_0 + \beta_1\texttt{fare}_i\) sovitus havaintoaineistoon." width="672" />
+<img src="08-logistic_files/figure-html/linearprob-1.png" alt="Lineaarisen mallin \(p_i = \beta_0 + \beta_1\texttt{fare}_i\) sovitus havaintoaineistoon." width="672" />
 <p class="caption">
 Kuva 8.1: Lineaarisen mallin <span class="math inline">\(p_i = \beta_0 + \beta_1\texttt{fare}_i\)</span> sovitus havaintoaineistoon.
 </p>
@@ -362,7 +361,7 @@ avulla
 Logit funktion käänteisfunktion eli logistisen funktion kuvaaja näkyy kuvan <a href="logistinen-regressio.html#fig:logit">8.2</a> oikeassa ruudussa.</p>
 
 <div class="figure"><span style="display:block;" id="fig:logit"></span>
-<img src="tidaja-book_files/figure-html/logit-1.png" alt="Vasemmassa kuvassa on logit funktio välillä \([0.01, 0.99]\). Oikeassa kuvassa on logit funktion käänteisfunktio eli logistinen funktio välillä \([-4.9, 4.9]\)." width="50%" /><img src="tidaja-book_files/figure-html/logit-2.png" alt="Vasemmassa kuvassa on logit funktio välillä \([0.01, 0.99]\). Oikeassa kuvassa on logit funktion käänteisfunktio eli logistinen funktio välillä \([-4.9, 4.9]\)." width="50%" />
+<img src="08-logistic_files/figure-html/logit-1.png" alt="Vasemmassa kuvassa on logit funktio välillä \([0.01, 0.99]\). Oikeassa kuvassa on logit funktion käänteisfunktio eli logistinen funktio välillä \([-4.9, 4.9]\)." width="50%" /><img src="08-logistic_files/figure-html/logit-2.png" alt="Vasemmassa kuvassa on logit funktio välillä \([0.01, 0.99]\). Oikeassa kuvassa on logit funktion käänteisfunktio eli logistinen funktio välillä \([-4.9, 4.9]\)." width="50%" />
 <p class="caption">
 Kuva 8.2: Vasemmassa kuvassa on logit funktio välillä <span class="math inline">\([0.01, 0.99]\)</span>. Oikeassa kuvassa on logit funktion käänteisfunktio eli logistinen funktio välillä <span class="math inline">\([-4.9, 4.9]\)</span>.
 </p>
@@ -376,7 +375,7 @@ Kuva 8.2: Vasemmassa kuvassa on logit funktio välillä <span class="math inline
 </ul>
 
 <div class="figure"><span style="display:block;" id="fig:logistic"></span>
-<img src="tidaja-book_files/figure-html/logistic-1.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="tidaja-book_files/figure-html/logistic-2.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="tidaja-book_files/figure-html/logistic-3.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="tidaja-book_files/figure-html/logistic-4.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" />
+<img src="08-logistic_files/figure-html/logistic-1.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="08-logistic_files/figure-html/logistic-2.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="08-logistic_files/figure-html/logistic-3.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" /><img src="08-logistic_files/figure-html/logistic-4.png" alt="Vasemmanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 0 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Oikeanpuoleisessa yläkulmassa näkyy funktion \(\mathrm{logistic}(\beta_0 + 1 \cdot x)\) kuvaaja arvoilla \(\beta_0 = -2\) (pinkki), \(\beta_0 = 0\) (musta) ja \(\beta_0 = 2\) (sininen). Vasemmanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = 1/2\) (pinkki), \(\beta_1 = 1\) (musta) ja \(\beta_1 = 2\) (sininen). Oikeanpuoleisessa alakulmassa näkyy funktion \(\mathrm{logistic}(0 + \beta_1 \cdot x)\) kuvaaja arvoilla \(\beta_1 = -1/2\) (pinkki), \(\beta_1 = -1\) (musta) ja \(\beta_1 = -2\) (sininen)." width="50%" />
 <p class="caption">
 Kuva 8.3: <strong>Vasemmanpuoleisessa yläkulmassa</strong> näkyy funktion <span class="math inline">\(\mathrm{logistic}(\beta_0 + 0 \cdot x)\)</span> kuvaaja arvoilla <span class="math inline">\(\beta_0 = -2\)</span> (pinkki), <span class="math inline">\(\beta_0 = 0\)</span> (musta) ja <span class="math inline">\(\beta_0 = 2\)</span> (sininen). <strong>Oikeanpuoleisessa yläkulmassa</strong> näkyy funktion <span class="math inline">\(\mathrm{logistic}(\beta_0 + 1 \cdot x)\)</span> kuvaaja arvoilla <span class="math inline">\(\beta_0 = -2\)</span> (pinkki), <span class="math inline">\(\beta_0 = 0\)</span> (musta) ja <span class="math inline">\(\beta_0 = 2\)</span> (sininen). <strong>Vasemmanpuoleisessa alakulmassa</strong> näkyy funktion <span class="math inline">\(\mathrm{logistic}(0 + \beta_1 \cdot x)\)</span> kuvaaja arvoilla <span class="math inline">\(\beta_1 = 1/2\)</span> (pinkki), <span class="math inline">\(\beta_1 = 1\)</span> (musta) ja <span class="math inline">\(\beta_1 = 2\)</span> (sininen). <strong>Oikeanpuoleisessa alakulmassa</strong> näkyy funktion <span class="math inline">\(\mathrm{logistic}(0 + \beta_1 \cdot x)\)</span> kuvaaja arvoilla <span class="math inline">\(\beta_1 = -1/2\)</span> (pinkki), <span class="math inline">\(\beta_1 = -1\)</span> (musta) ja <span class="math inline">\(\beta_1 = -2\)</span> (sininen).
 </p>
@@ -600,9 +599,9 @@ koska alkuperäiset selitettävän muuttujan havainnot ovat binäärisiä. Täm�
 </div>
 </div>
 <h3>Lähteet<a href="lähteet.html#l%C3%A4hteet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-harrell2015" class="csl-entry">
-Harrell, Frank E. 2015. <em>Regression Modeling Strategies : With Applications to Linear Models, Logistic and Ordinal Regression and Survival Analysis</em>. Springer Series in Statistics. New York: Springer.
+Harrell, Frank E. 2015. <em>Regression Modeling Strategies : With Applications to Linear Models, Logistic and Ordinal Regression and Survival Analysis</em>. Springer Series in Statistics. Springer.
 </div>
 </div>
 <div class="footnotes">

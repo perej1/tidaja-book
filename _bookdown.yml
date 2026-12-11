@@ -1,4 +1,5 @@
-book_filename: "tidaja-book"
+book_filename: tidaja-book
+new_session: yes # Each chapter compiled separately
 delete_merged_file: true
 output_dir: "docs"
 language:

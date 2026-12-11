@@ -293,6 +293,7 @@ Permutaatiotestin tuloksiin liittyy satunnaisuutta, jos kaikkia $n!$ permutaatio
 
 ```{r, twoperm, fig.cap="(ref:twoperm)", fig.show="hold", out.width="50%", echo=FALSE, message=FALSE, warning=FALSE}
 library(tidyr)
+library(ggplot2)
 
 # Create a vector for storing R^2
 rsq_perm2 <- rep(NA, m)

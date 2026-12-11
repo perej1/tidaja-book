@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 6 Epäparametrisia tilastollisia menetelmiä lineaariselle regressiolle | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 6 Epäparametrisia tilastollisia menetelmiä lineaariselle regressiolle | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 6 Epäparametrisia tilastollisia menetelmiä lineaariselle regressiolle | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -550,14 +549,14 @@ mutta taulukossa <code>perm_sample</code>
 <p>Permutaatiotestin tuloksiin liittyy satunnaisuutta, jos kaikkia <span class="math inline">\(n!\)</span> permutaatioita ei käytetä. Tämän vuoksi jokaisella algoritmin ajolla saat hieman erilaiset luottamusvälit. Tätä havainnollistaa myös kuvat <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:twoperm">6.1</a> ja <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:oneperm">6.2</a>.</p>
 
 <div class="figure"><span style="display:block;" id="fig:twoperm"></span>
-<img src="tidaja-book_files/figure-html/twoperm-1.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{R_1^2, \ldots, R_m^2\right\}\), jotka laskettiin tässä esimerkissä permutoiduista otoksista. Vasemman kuvan sininen pystyviiva kuvaa \(0.95\)-otoskvantiilia estimaateista \(\left\{R_1^2, \ldots, R_m^2\right\}\). Oikeassa kuvassa permutaatiotesti suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja otoskvantiili (punainen pystyviiva)." width="50%" /><img src="tidaja-book_files/figure-html/twoperm-2.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{R_1^2, \ldots, R_m^2\right\}\), jotka laskettiin tässä esimerkissä permutoiduista otoksista. Vasemman kuvan sininen pystyviiva kuvaa \(0.95\)-otoskvantiilia estimaateista \(\left\{R_1^2, \ldots, R_m^2\right\}\). Oikeassa kuvassa permutaatiotesti suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja otoskvantiili (punainen pystyviiva)." width="50%" />
+<img src="06-reg-nonparam_files/figure-html/twoperm-1.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{R_1^2, \ldots, R_m^2\right\}\), jotka laskettiin tässä esimerkissä permutoiduista otoksista. Vasemman kuvan sininen pystyviiva kuvaa \(0.95\)-otoskvantiilia estimaateista \(\left\{R_1^2, \ldots, R_m^2\right\}\). Oikeassa kuvassa permutaatiotesti suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja otoskvantiili (punainen pystyviiva)." width="50%" /><img src="06-reg-nonparam_files/figure-html/twoperm-2.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{R_1^2, \ldots, R_m^2\right\}\), jotka laskettiin tässä esimerkissä permutoiduista otoksista. Vasemman kuvan sininen pystyviiva kuvaa \(0.95\)-otoskvantiilia estimaateista \(\left\{R_1^2, \ldots, R_m^2\right\}\). Oikeassa kuvassa permutaatiotesti suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja otoskvantiili (punainen pystyviiva)." width="50%" />
 <p class="caption">
 Kuva 6.1: Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu <span class="math inline">\(m = 1000\)</span> kappaleesta estimaatteja <span class="math inline">\(\left\{R_1^2, \ldots, R_m^2\right\}\)</span>, jotka laskettiin tässä esimerkissä permutoiduista otoksista. Vasemman kuvan sininen pystyviiva kuvaa <span class="math inline">\(0.95\)</span>-otoskvantiilia estimaateista <span class="math inline">\(\left\{R_1^2, \ldots, R_m^2\right\}\)</span>. Oikeassa kuvassa permutaatiotesti suoritettiin uudelleen, jolloin saatiin hieman erilaiset <span class="math inline">\(m = 1000\)</span> estimaattia (punainen histogrammi) ja otoskvantiili (punainen pystyviiva).
 </p>
 </div>
 
 <div class="figure"><span style="display:block;" id="fig:oneperm"></span>
-<img src="tidaja-book_files/figure-html/oneperm-1.png" alt="Sama tilanne kuin kuvassa 6.1. Nyt vain histogrammit ja otoskvantiilit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri permutaatiotestin ajoilla saadaan hieman erilaiset tulokset." width="672" />
+<img src="06-reg-nonparam_files/figure-html/oneperm-1.png" alt="Sama tilanne kuin kuvassa 6.1. Nyt vain histogrammit ja otoskvantiilit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri permutaatiotestin ajoilla saadaan hieman erilaiset tulokset." width="672" />
 <p class="caption">
 Kuva 6.2: Sama tilanne kuin kuvassa <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:twoperm">6.1</a>. Nyt vain histogrammit ja otoskvantiilit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri permutaatiotestin ajoilla saadaan hieman erilaiset tulokset.
 </p>
@@ -584,7 +583,7 @@ avulla lasketaan <span class="math inline">\(0.95\)</span>-luottamusväli parame
 
 <p>Tarkemmin luottamusvälin käsitettä voit kerrata kurssilta <em>Tilastotieteen perusteet</em>.</p>
 <div class="figure"><span style="display:block;" id="fig:conf"></span>
-<img src="tidaja-book_files/figure-html/conf-1.png" alt="Sata \(0.95\)-luottamusväliä parametrille \(\beta_j\). Siniset välit peittävät parametrin todellisen arvon ja punaiset eivät. Tässä tapauksessa viisi väliä sadasta eivät sisällä parametria \(\beta_j\)." width="672" />
+<img src="06-reg-nonparam_files/figure-html/conf-1.png" alt="Sata \(0.95\)-luottamusväliä parametrille \(\beta_j\). Siniset välit peittävät parametrin todellisen arvon ja punaiset eivät. Tässä tapauksessa viisi väliä sadasta eivät sisällä parametria \(\beta_j\)." width="672" />
 <p class="caption">
 Kuva 6.3: Sata <span class="math inline">\(0.95\)</span>-luottamusväliä parametrille <span class="math inline">\(\beta_j\)</span>. Siniset välit peittävät parametrin todellisen arvon ja punaiset eivät. Tässä tapauksessa viisi väliä sadasta eivät sisällä parametria <span class="math inline">\(\beta_j\)</span>.
 </p>
@@ -703,14 +702,14 @@ kertoimelle <span class="math inline">\(\beta_2\)</span>. Ennen kuin kirjoitamme
 <p>Huomaa, että uusio-otoksien muodostamiseen (koodissa <code>boot_sample</code>) liittyy satunnaisuutta. Tämän vuoksi jokaisella algoritmin ajolla saat hieman erilaiset luottamusvälit. Tätä havainnollistaa myös kuvat <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:twoboot">6.4</a> ja <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:oneboot">6.5</a>.</p>
 
 <div class="figure"><span style="display:block;" id="fig:twoboot"></span>
-<img src="tidaja-book_files/figure-html/twoboot-1.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{\hat\beta_2^{(1)}, \hat\beta_2^{(2)}, \ldots, \hat\beta_2^{(m)}\right\}\), jotka laskettiin tässä esimerkissä. Vasemman kuvan siniset pystyviivat kuvaavat \(0.95\)-luottamusvälin ylä- ja alarajaa. Oikeassa kuvassa uusiomenetelmä suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja luottamusväli (punaiset pystyviivat)." width="50%" /><img src="tidaja-book_files/figure-html/twoboot-2.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{\hat\beta_2^{(1)}, \hat\beta_2^{(2)}, \ldots, \hat\beta_2^{(m)}\right\}\), jotka laskettiin tässä esimerkissä. Vasemman kuvan siniset pystyviivat kuvaavat \(0.95\)-luottamusvälin ylä- ja alarajaa. Oikeassa kuvassa uusiomenetelmä suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja luottamusväli (punaiset pystyviivat)." width="50%" />
+<img src="06-reg-nonparam_files/figure-html/twoboot-1.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{\hat\beta_2^{(1)}, \hat\beta_2^{(2)}, \ldots, \hat\beta_2^{(m)}\right\}\), jotka laskettiin tässä esimerkissä. Vasemman kuvan siniset pystyviivat kuvaavat \(0.95\)-luottamusvälin ylä- ja alarajaa. Oikeassa kuvassa uusiomenetelmä suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja luottamusväli (punaiset pystyviivat)." width="50%" /><img src="06-reg-nonparam_files/figure-html/twoboot-2.png" alt="Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu \(m = 1000\) kappaleesta estimaatteja \(\left\{\hat\beta_2^{(1)}, \hat\beta_2^{(2)}, \ldots, \hat\beta_2^{(m)}\right\}\), jotka laskettiin tässä esimerkissä. Vasemman kuvan siniset pystyviivat kuvaavat \(0.95\)-luottamusvälin ylä- ja alarajaa. Oikeassa kuvassa uusiomenetelmä suoritettiin uudelleen, jolloin saatiin hieman erilaiset \(m = 1000\) estimaattia (punainen histogrammi) ja luottamusväli (punaiset pystyviivat)." width="50%" />
 <p class="caption">
 Kuva 6.4: Vasemmassa kuvassa näkyvä sininen histogrammi on muodostettu <span class="math inline">\(m = 1000\)</span> kappaleesta estimaatteja <span class="math inline">\(\left\{\hat\beta_2^{(1)}, \hat\beta_2^{(2)}, \ldots, \hat\beta_2^{(m)}\right\}\)</span>, jotka laskettiin tässä esimerkissä. Vasemman kuvan siniset pystyviivat kuvaavat <span class="math inline">\(0.95\)</span>-luottamusvälin ylä- ja alarajaa. Oikeassa kuvassa uusiomenetelmä suoritettiin uudelleen, jolloin saatiin hieman erilaiset <span class="math inline">\(m = 1000\)</span> estimaattia (punainen histogrammi) ja luottamusväli (punaiset pystyviivat).
 </p>
 </div>
 
 <div class="figure"><span style="display:block;" id="fig:oneboot"></span>
-<img src="tidaja-book_files/figure-html/oneboot-1.png" alt="Sama tilanne kuin kuvassa 6.4. Nyt vain histogrammit ja luottamusvälit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri uusiomenetelmän ajoilla saadaan hieman erilaiset tulokset." width="672" />
+<img src="06-reg-nonparam_files/figure-html/oneboot-1.png" alt="Sama tilanne kuin kuvassa 6.4. Nyt vain histogrammit ja luottamusvälit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri uusiomenetelmän ajoilla saadaan hieman erilaiset tulokset." width="672" />
 <p class="caption">
 Kuva 6.5: Sama tilanne kuin kuvassa <a href="epäparametrisia-tilastollisia-menetelmiä-lineaariselle-regressiolle.html#fig:twoboot">6.4</a>. Nyt vain histogrammit ja luottamusvälit ollaan piirretty samaan kuvaan. Tästä kuvasta nähdään selkeämmin, että eri uusiomenetelmän ajoilla saadaan hieman erilaiset tulokset.
 </p>

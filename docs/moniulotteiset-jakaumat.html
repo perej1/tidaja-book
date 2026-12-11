@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 2 Moniulotteiset jakaumat | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 2 Moniulotteiset jakaumat | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 2 Moniulotteiset jakaumat | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -343,7 +342,7 @@ Kertaa tarvittaessa edellämainittuja asioita kurssilta <em>Tilastotieteen perus
 <p>Hyvä vaihtoehto visualisoida dataa voisi olla hajontakuvio. Kuvaajassa olisi kuitenkin tällöin neljä akselia (ulottuvuutta), joten meidän ihmisten (ainakin minun) on mahdoton tulkita hajontakuviota! Vaihtoehtoisesti hajontakuviot voi piirtää pareittain kuten kuvassa <a href="moniulotteiset-jakaumat.html#fig:body-pairs">2.1</a>.</p>
 <div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="moniulotteiset-jakaumat.html#cb46-1" tabindex="-1"></a><span class="fu">pairs</span>(body, <span class="at">lower.panel =</span> <span class="cn">NULL</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:body-pairs"></span>
-<img src="tidaja-book_files/figure-html/body-pairs-1.png" alt="Hajontakuviot muuttujista pareittain." width="672" />
+<img src="02-multivariate_files/figure-html/body-pairs-1.png" alt="Hajontakuviot muuttujista pareittain." width="672" />
 <p class="caption">
 Kuva 2.1: Hajontakuviot muuttujista pareittain.
 </p>
@@ -816,7 +815,7 @@ jossa notaatio <span class="math inline">\(\# A\)</span> tarkoittaa joukon <span
 <span id="cb51-7"><a href="moniulotteiset-jakaumat.html#cb51-7" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Arm Length&quot;</span>)</span>
 <span id="cb51-8"><a href="moniulotteiset-jakaumat.html#cb51-8" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">30</span>, <span class="at">v =</span> <span class="dv">40</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:outlier"></span>
-<img src="tidaja-book_files/figure-html/outlier-1.png" alt="Hajontakuvio muuttujaa \((X, Y)^T\) vastaavasta otoksesta. Havainnot jotka sisältyvät joukkoon \(A\) ollaan merkitty suurilla punaisilla pisteillä." width="672" />
+<img src="02-multivariate_files/figure-html/outlier-1.png" alt="Hajontakuvio muuttujaa \((X, Y)^T\) vastaavasta otoksesta. Havainnot jotka sisältyvät joukkoon \(A\) ollaan merkitty suurilla punaisilla pisteillä." width="672" />
 <p class="caption">
 Kuva 2.3: Hajontakuvio muuttujaa <span class="math inline">\((X, Y)^T\)</span> vastaavasta otoksesta. Havainnot jotka sisältyvät joukkoon <span class="math inline">\(A\)</span> ollaan merkitty suurilla punaisilla pisteillä.
 </p>
@@ -938,7 +937,7 @@ Kuva 2.4: Havainnollistus standardinormaalijakauman <span class="math inline">\(
 <span id="cb54-54"><a href="moniulotteiset-jakaumat.html#cb54-54"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
 <span id="cb54-55"><a href="moniulotteiset-jakaumat.html#cb54-55"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(X[<span class="dv">1</span>]), <span class="at">y =</span> <span class="fu">expression</span>(X[<span class="dv">2</span>]))</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:scatters-normal"></span>
-<img src="tidaja-book_files/figure-html/scatters-normal-1.png" alt="Vasemmanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol X\sim N(\boldsymbol 0, \boldsymbol I)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol X\) generoituja havaintoja. Oikeanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol Y\sim N(\boldsymbol\mu, \boldsymbol\Sigma)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol Y\) generoituja havaintoja. Simulaatioissa asetettiin \(\boldsymbol\mu = (10, -10)^T\) ja \(\boldsymbol\Sigma = \begin{pmatrix}5 &amp; -3 \\ -3 &amp; 5\end{pmatrix}\)." width="50%" /><img src="tidaja-book_files/figure-html/scatters-normal-2.png" alt="Vasemmanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol X\sim N(\boldsymbol 0, \boldsymbol I)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol X\) generoituja havaintoja. Oikeanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol Y\sim N(\boldsymbol\mu, \boldsymbol\Sigma)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol Y\) generoituja havaintoja. Simulaatioissa asetettiin \(\boldsymbol\mu = (10, -10)^T\) ja \(\boldsymbol\Sigma = \begin{pmatrix}5 &amp; -3 \\ -3 &amp; 5\end{pmatrix}\)." width="50%" />
+<img src="02-multivariate_files/figure-html/scatters-normal-1.png" alt="Vasemmanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol X\sim N(\boldsymbol 0, \boldsymbol I)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol X\) generoituja havaintoja. Oikeanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol Y\sim N(\boldsymbol\mu, \boldsymbol\Sigma)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol Y\) generoituja havaintoja. Simulaatioissa asetettiin \(\boldsymbol\mu = (10, -10)^T\) ja \(\boldsymbol\Sigma = \begin{pmatrix}5 &amp; -3 \\ -3 &amp; 5\end{pmatrix}\)." width="50%" /><img src="02-multivariate_files/figure-html/scatters-normal-2.png" alt="Vasemmanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol X\sim N(\boldsymbol 0, \boldsymbol I)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol X\) generoituja havaintoja. Oikeanpuoleisessa kuvassa näkyy satunnaisvektoria \(\boldsymbol Y\sim N(\boldsymbol\mu, \boldsymbol\Sigma)\) vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista \(\boldsymbol Y\) generoituja havaintoja. Simulaatioissa asetettiin \(\boldsymbol\mu = (10, -10)^T\) ja \(\boldsymbol\Sigma = \begin{pmatrix}5 &amp; -3 \\ -3 &amp; 5\end{pmatrix}\)." width="50%" />
 <p class="caption">
 Kuva 2.5: Vasemmanpuoleisessa kuvassa näkyy satunnaisvektoria <span class="math inline">\(\boldsymbol X\sim N(\boldsymbol 0, \boldsymbol I)\)</span> vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista <span class="math inline">\(\boldsymbol X\)</span> generoituja havaintoja. Oikeanpuoleisessa kuvassa näkyy satunnaisvektoria <span class="math inline">\(\boldsymbol Y\sim N(\boldsymbol\mu, \boldsymbol\Sigma)\)</span> vastaavan tiheysfunktion korkeuskäyriä. Saman kuvan pisteet ovat satunnaisvektorista <span class="math inline">\(\boldsymbol Y\)</span> generoituja havaintoja. Simulaatioissa asetettiin <span class="math inline">\(\boldsymbol\mu = (10,  -10)^T\)</span> ja <span class="math inline">\(\boldsymbol\Sigma = \begin{pmatrix}5 &amp; -3 \\ -3 &amp; 5\end{pmatrix}\)</span>.
 </p>
@@ -1712,7 +1711,7 @@ Tarkista korrelaatiokertoimen estimaattorin <span class="math inline">\(\hat{\rh
 <p>Hajontakuvion <a href="moniulotteiset-jakaumat.html#fig:body-scatter2">2.7</a> perusteella data voisi noudattaa <span class="math inline">\(2\)</span>-ulotteista normaalijakaumaa, koska hajontakuvion muoto on “elliptinen”. Havaintoaineistossa on kuitenkin muutama oudokki, mikä perusteella jakauman hännät saattavat olla paksumpia kuin normaalijakaumalla.</p>
 <div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="moniulotteiset-jakaumat.html#cb77-1" tabindex="-1"></a><span class="fu">plot</span>(body, <span class="at">xlab =</span> <span class="st">&quot;Total height&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Arm Length&quot;</span>)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:body-scatter2"></span>
-<img src="tidaja-book_files/figure-html/body-scatter2-1.png" alt="Hajontakuvio muuttujia TotalHeight ja Armlength vastaavista havainnoista." width="672" />
+<img src="02-multivariate_files/figure-html/body-scatter2-1.png" alt="Hajontakuvio muuttujia TotalHeight ja Armlength vastaavista havainnoista." width="672" />
 <p class="caption">
 Kuva 2.7: Hajontakuvio muuttujia <code>TotalHeight</code> ja <code>Armlength</code> vastaavista havainnoista.
 </p>
@@ -1734,7 +1733,7 @@ Kuva 2.7: Hajontakuvio muuttujia <code>TotalHeight</code> ja <code>Armlength</co
 <span id="cb82-3"><a href="moniulotteiset-jakaumat.html#cb82-3" tabindex="-1"></a>     <span class="at">pch =</span> <span class="fu">ifelse</span>(maha_dist <span class="sc">==</span> <span class="fu">max</span>(maha_dist), <span class="dv">19</span>, <span class="dv">4</span>),</span>
 <span id="cb82-4"><a href="moniulotteiset-jakaumat.html#cb82-4" tabindex="-1"></a>     <span class="at">col =</span> <span class="fu">ifelse</span>(maha_dist <span class="sc">==</span> <span class="fu">max</span>(maha_dist), <span class="st">&quot;red&quot;</span>, <span class="st">&quot;skyblue&quot;</span>))</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:body-scattermaha"></span>
-<img src="tidaja-book_files/figure-html/body-scattermaha-1.png" alt="Hajontakuvio muuttujia TotalHeight ja Armlength vastaavista havainnoista. Havainto jolla on suurin Mahalanobis etäisyys on väritetty punaisella." width="672" />
+<img src="02-multivariate_files/figure-html/body-scattermaha-1.png" alt="Hajontakuvio muuttujia TotalHeight ja Armlength vastaavista havainnoista. Havainto jolla on suurin Mahalanobis etäisyys on väritetty punaisella." width="672" />
 <p class="caption">
 Kuva 2.8: Hajontakuvio muuttujia <code>TotalHeight</code> ja <code>Armlength</code> vastaavista havainnoista. Havainto jolla on suurin Mahalanobis etäisyys on väritetty punaisella.
 </p>
@@ -1745,7 +1744,7 @@ Kuva 2.8: Hajontakuvio muuttujia <code>TotalHeight</code> ja <code>Armlength</co
 </div>
 </div>
 <h3>Lähteet<a href="lähteet.html#l%C3%A4hteet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-taleb2012" class="csl-entry">
 Taleb, Nassim Nicholas, and George A. Martin. 2012. <span>“How to <span>P</span>revent <span>O</span>ther <span>F</span>inancial <span>C</span>rises.”</span> <em>SAIS Review of International Affairs</em> 32 (1): 49–60. <a href="https://doi.org/10.1353/sais.2012.0010">https://doi.org/10.1353/sais.2012.0010</a>.
 </div>

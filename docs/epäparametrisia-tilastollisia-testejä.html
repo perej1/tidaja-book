@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Luku 5 Epäparametrisia tilastollisia testejä | Tilastotieteen ja data-analytiikan jatkokurssi</title>
   <meta name="description" content="Luku 5 Epäparametrisia tilastollisia testejä | Tilastotieteen ja data-analytiikan jatkokurssi" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Luku 5 Epäparametrisia tilastollisia testejä | Tilastotieteen ja data-analytiikan jatkokurssi" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jaakko Pere" />
 
 
-<meta name="date" content="2026-04-02" />
+<meta name="date" content="2026-12-11" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
 <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 <link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
 <link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
 <script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
@@ -139,7 +139,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -276,7 +275,7 @@ Olkoon <span class="math inline">\(X\)</span> satunnaismuuttuja, joka noudattaa 
 \end{align}\]</span>
 Kuten t-testissä, olemme nyt myös kiinnostuneita jakauman sijainnista. Tässä tapauksessa jakauman sijainnin mittarina käytämme kuitenkin mediaania emmekä odotusarvoa kuten t-testissä. Symmetrisille jakaumille mediaani ja odotusarvo ovat yhtä suuria, mutta kuten kuva <a href="epäparametrisia-tilastollisia-testejä.html#fig:expdens">5.1</a> näyttää, epäsymmetrisen jakauman mediaani ja odotusarvo voivat olla erisuuria. Täten mediaani ja odotusarvo kuvaavat jakauman sijaintia hieman eri tavoin.
 <div class="figure"><span style="display:block;" id="fig:expdens"></span>
-<img src="tidaja-book_files/figure-html/expdens-1.png" alt="Musta viiva antaa erään eksponenttijakauman tiheysfunktion (rate \(\lambda = 0.5\)). Jakauman odotusarvoa (\(1/\lambda = 2\)) kuvaa punainen katkonainen pystyviiva ja mediaania (\(\ln(2) / \lambda \approx 1.39\)) sininen kiinteä pystyviiva." width="672" />
+<img src="05-nonparam_files/figure-html/expdens-1.png" alt="Musta viiva antaa erään eksponenttijakauman tiheysfunktion (rate \(\lambda = 0.5\)). Jakauman odotusarvoa (\(1/\lambda = 2\)) kuvaa punainen katkonainen pystyviiva ja mediaania (\(\ln(2) / \lambda \approx 1.39\)) sininen kiinteä pystyviiva." width="672" />
 <p class="caption">
 Kuva 5.1: Musta viiva antaa erään eksponenttijakauman tiheysfunktion (rate <span class="math inline">\(\lambda = 0.5\)</span>). Jakauman odotusarvoa (<span class="math inline">\(1/\lambda = 2\)</span>) kuvaa punainen katkonainen pystyviiva ja mediaania (<span class="math inline">\(\ln(2) / \lambda \approx 1.39\)</span>) sininen kiinteä pystyviiva.
 </p>
@@ -381,7 +380,7 @@ jossa <span class="math inline">\(T\sim \mathrm{Bin}(n, p)\)</span>. Eli merkkit
 <div class="example">
 <p><span id="exm:unlabeled-div-37" class="example"><strong>Esimerkki 5.2  (Merkkitestin p-arvo) </strong></span>Jatketaan esimerkkiä <a href="epäparametrisia-tilastollisia-testejä.html#exm:signstat">5.1</a>, jossa havaittu testisuure on <span class="math inline">\(t = 2\)</span> ja otoskoko on <span class="math inline">\(n = 10\)</span>. Nollahypoteesin alla testisuure noudattaa jakaumaa <span class="math inline">\(\mathrm{Bin}(10, 1/2)\)</span>. Muista, että p-arvo antaa todennäköisyyden havaita poikkeavimpia tai yhtä poikkeavia testisuureen arvoja kuin <span class="math inline">\(t\)</span> nollahypoteesin alla <span class="math inline">\(H_0\)</span>. Tässä tapauksessa poikkeavuutta mitataan etäisyytenä testisuureen odotusarvosta <span class="math inline">\(\mathbb{E}(T) = 5\)</span>. Havaitun testisuureen etäisyys odotusarvosta on <span class="math inline">\(5 - 2 = 3\)</span> ja arvoilla <span class="math inline">\(\{0, 1, 2, 8, 9, 10\}\)</span> etäisyys on sama tai vielä suurempi. Kuvassa <a href="epäparametrisia-tilastollisia-testejä.html#fig:binom">5.2</a> ollaan havainnollistettu poikkeavat arvot <span class="math inline">\(\{0, 1, 2, 8, 9, 10\}\)</span> pinkeillä palloilla.</p>
 <div class="figure"><span style="display:block;" id="fig:binom"></span>
-<img src="tidaja-book_files/figure-html/binom-1.png" alt="Binomijakauman \(\mathrm{Bin}(10, 1/2)\) pistetodennäköisyysfunktio \(p_T(t)\) arvoilla \(t\in\{0, 1, \ldots, 10\}\). Pinkki viiva vastaa testisuureen arvoa (\(x\)-akselilla \(t = 2\)). Pinkit pallot vastaavat niitä arvoja, jotka ovat poikeavampia tai yhtä poikkeavia kuin havaittu testisuure. Siniset kolmiot ovat niitä arvoja joita ei oteta mukaan p-arvon laskemiseen." width="672" />
+<img src="05-nonparam_files/figure-html/binom-1.png" alt="Binomijakauman \(\mathrm{Bin}(10, 1/2)\) pistetodennäköisyysfunktio \(p_T(t)\) arvoilla \(t\in\{0, 1, \ldots, 10\}\). Pinkki viiva vastaa testisuureen arvoa (\(x\)-akselilla \(t = 2\)). Pinkit pallot vastaavat niitä arvoja, jotka ovat poikeavampia tai yhtä poikkeavia kuin havaittu testisuure. Siniset kolmiot ovat niitä arvoja joita ei oteta mukaan p-arvon laskemiseen." width="672" />
 <p class="caption">
 Kuva 5.2: Binomijakauman <span class="math inline">\(\mathrm{Bin}(10, 1/2)\)</span> pistetodennäköisyysfunktio <span class="math inline">\(p_T(t)\)</span> arvoilla <span class="math inline">\(t\in\{0, 1, \ldots, 10\}\)</span>. Pinkki viiva vastaa testisuureen arvoa (<span class="math inline">\(x\)</span>-akselilla <span class="math inline">\(t = 2\)</span>). Pinkit pallot vastaavat niitä arvoja, jotka ovat poikeavampia tai yhtä poikkeavia kuin havaittu testisuure. Siniset kolmiot ovat niitä arvoja joita ei oteta mukaan p-arvon laskemiseen.
 </p>
@@ -448,7 +447,7 @@ Formaalisti nollahypoteesit voidaan ilmaista seuraavasti
 \end{align*}\]</span>
 Kuva <a href="epäparametrisia-tilastollisia-testejä.html#fig:beta">5.3</a> havainnollistaa nollahypoteesin tilannetta.
 <div class="figure"><span style="display:block;" id="fig:beta"></span>
-<img src="tidaja-book_files/figure-html/beta-1.png" alt="Kiinteä musta käyrä kuvaa erään symmetrisen jakauman tiheysfunktiota. Kuvassa ollaan asetettu \(m_0 = 0.5\) ja \(a = 0.25\). Katkoviiva kuvaa jakauman mediaania \(m_0 = 0.5\). Siniset alueet kuvaavat todennäköisyyksiä \(\mathbb{P}\left(X \leq m_0 - a\right)\) ja \(\mathbb{P}\left(X \geq m_0 + a\right)\). Kyseisen jakauman tapauksessa millä tahansa muulla \(a\):n valinnalla siniset pinta-alat ovat yhtäsuuria." width="672" />
+<img src="05-nonparam_files/figure-html/beta-1.png" alt="Kiinteä musta käyrä kuvaa erään symmetrisen jakauman tiheysfunktiota. Kuvassa ollaan asetettu \(m_0 = 0.5\) ja \(a = 0.25\). Katkoviiva kuvaa jakauman mediaania \(m_0 = 0.5\). Siniset alueet kuvaavat todennäköisyyksiä \(\mathbb{P}\left(X \leq m_0 - a\right)\) ja \(\mathbb{P}\left(X \geq m_0 + a\right)\). Kyseisen jakauman tapauksessa millä tahansa muulla \(a\):n valinnalla siniset pinta-alat ovat yhtäsuuria." width="672" />
 <p class="caption">
 Kuva 5.3: Kiinteä musta käyrä kuvaa erään symmetrisen jakauman tiheysfunktiota. Kuvassa ollaan asetettu <span class="math inline">\(m_0 = 0.5\)</span> ja <span class="math inline">\(a = 0.25\)</span>. Katkoviiva kuvaa jakauman mediaania <span class="math inline">\(m_0 = 0.5\)</span>. Siniset alueet kuvaavat todennäköisyyksiä <span class="math inline">\(\mathbb{P}\left(X \leq m_0 - a\right)\)</span> ja <span class="math inline">\(\mathbb{P}\left(X \geq m_0 + a\right)\)</span>. Kyseisen jakauman tapauksessa millä tahansa muulla <span class="math inline">\(a\)</span>:n valinnalla siniset pinta-alat ovat yhtäsuuria.
 </p>
@@ -737,9 +736,9 @@ Testisuureen idea on se, että nollahypoteesin alla (satunnaismuuttujien <span c
 <table>
 <caption><span id="tab:salarytwo">Taulukko 5.3: </span>Taulukon ensimmäinen sarake kertoo, kummassa yrityksessä työntekijä työskentelee. Toinen sarake antaa työntekijöiden palkat ja kolmas sarake antaa palkkojen sijat.</caption>
 <colgroup>
-<col width="13%" />
-<col width="10%" />
-<col width="76%" />
+<col width="14%" />
+<col width="11%" />
+<col width="74%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -752,87 +751,87 @@ Testisuureen idea on se, että nollahypoteesin alla (satunnaismuuttujien <span c
 <tr class="odd">
 <td align="center"><span class="math inline">\(x_{1}\)</span></td>
 <td align="center">3000</td>
-<td align="center"><span style="     color: hotpink !important;">7</span></td>
+<td align="center"><span style="color: hotpink !important;">7</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(x_{2}\)</span></td>
 <td align="center">5400</td>
-<td align="center"><span style="     color: hotpink !important;">14</span></td>
+<td align="center"><span style="color: hotpink !important;">14</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(x_{3}\)</span></td>
 <td align="center">3300</td>
-<td align="center"><span style="     color: hotpink !important;">8</span></td>
+<td align="center"><span style="color: hotpink !important;">8</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(x_{4}\)</span></td>
 <td align="center">7300</td>
-<td align="center"><span style="     color: hotpink !important;">15</span></td>
+<td align="center"><span style="color: hotpink !important;">15</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(x_{5}\)</span></td>
 <td align="center">10000</td>
-<td align="center"><span style="     color: hotpink !important;">17</span></td>
+<td align="center"><span style="color: hotpink !important;">17</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(x_{6}\)</span></td>
 <td align="center">2600</td>
-<td align="center"><span style="     color: hotpink !important;">5</span></td>
+<td align="center"><span style="color: hotpink !important;">5</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(x_{7}\)</span></td>
 <td align="center">3600</td>
-<td align="center"><span style="     color: hotpink !important;">10</span></td>
+<td align="center"><span style="color: hotpink !important;">10</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(x_{8}\)</span></td>
 <td align="center">7600</td>
-<td align="center"><span style="     color: hotpink !important;">16</span></td>
+<td align="center"><span style="color: hotpink !important;">16</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(x_{9}\)</span></td>
 <td align="center">3700</td>
-<td align="center"><span style="     color: hotpink !important;">11</span></td>
+<td align="center"><span style="color: hotpink !important;">11</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(x_{10}\)</span></td>
 <td align="center">3500</td>
-<td align="center"><span style="     color: hotpink !important;">9</span></td>
+<td align="center"><span style="color: hotpink !important;">9</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(y_{1}\)</span></td>
 <td align="center">2310</td>
-<td align="center"><span style="     color: black !important;">1</span></td>
+<td align="center"><span style="color: black !important;">1</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(y_{2}\)</span></td>
 <td align="center">4130</td>
-<td align="center"><span style="     color: black !important;">13</span></td>
+<td align="center"><span style="color: black !important;">13</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(y_{3}\)</span></td>
 <td align="center">2590</td>
-<td align="center"><span style="     color: black !important;">4</span></td>
+<td align="center"><span style="color: black !important;">4</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(y_{4}\)</span></td>
 <td align="center">2680</td>
-<td align="center"><span style="     color: black !important;">6</span></td>
+<td align="center"><span style="color: black !important;">6</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(y_{5}\)</span></td>
 <td align="center">2340</td>
-<td align="center"><span style="     color: black !important;">2</span></td>
+<td align="center"><span style="color: black !important;">2</span></td>
 </tr>
 <tr class="even">
 <td align="center"><span class="math inline">\(y_{6}\)</span></td>
 <td align="center">3900</td>
-<td align="center"><span style="     color: black !important;">12</span></td>
+<td align="center"><span style="color: black !important;">12</span></td>
 </tr>
 <tr class="odd">
 <td align="center"><span class="math inline">\(y_{7}\)</span></td>
 <td align="center">2510</td>
-<td align="center"><span style="     color: black !important;">3</span></td>
+<td align="center"><span style="color: black !important;">3</span></td>
 </tr>
 </tbody>
 </table>
@@ -916,7 +915,7 @@ Olkoon <span class="math inline">\(n = \sum_{j = 1}^j n_j\)</span> yhdistetyn ot
 noudattaa likimain khi-neliöjakaumaa <span class="math inline">\(\chi^2_{d-1}\)</span> vapausasteella <span class="math inline">\(d - 1\)</span> nollahypoteesin alla. Tällöin p-arvo saadaan approksimoitua todennäköisyydellä <span class="math inline">\(\mathbb{P}\left(\tilde T\geq \tilde t\right)\)</span>. jossa <span class="math inline">\(\tilde t\)</span> on kaavan <a href="epäparametrisia-tilastollisia-testejä.html#eq:chistat">(5.5)</a> mukainen havaittu testisuure. Kuva <a href="epäparametrisia-tilastollisia-testejä.html#fig:chi">5.4</a> havainnolistaa p-arvon laskemista khi-neliöjakaumasta.</p>
 
 <div class="figure"><span style="display:block;" id="fig:chi"></span>
-<img src="tidaja-book_files/figure-html/chi-1.png" alt="Kiinteä musta käyrä kuvaa khi-neliöjakauman \(\chi_3^2\) tiheysfunktiota. Tässä tapauksessa vapausaste on \(3\), joten vertailtavia populaatioita on \(4\) kappaletta. Katkoviiva kuvaa havaitun testisuureen \(\tilde t\) arvoa. Jos havaituksi testisuureeksi saadaan \(\tilde t = 7.5\), niin sininen pinta-ala kuvaa p-arvoa." width="672" />
+<img src="05-nonparam_files/figure-html/chi-1.png" alt="Kiinteä musta käyrä kuvaa khi-neliöjakauman \(\chi_3^2\) tiheysfunktiota. Tässä tapauksessa vapausaste on \(3\), joten vertailtavia populaatioita on \(4\) kappaletta. Katkoviiva kuvaa havaitun testisuureen \(\tilde t\) arvoa. Jos havaituksi testisuureeksi saadaan \(\tilde t = 7.5\), niin sininen pinta-ala kuvaa p-arvoa." width="672" />
 <p class="caption">
 Kuva 5.4: Kiinteä musta käyrä kuvaa khi-neliöjakauman <span class="math inline">\(\chi_3^2\)</span> tiheysfunktiota. Tässä tapauksessa vapausaste on <span class="math inline">\(3\)</span>, joten vertailtavia populaatioita on <span class="math inline">\(4\)</span> kappaletta. Katkoviiva kuvaa havaitun testisuureen <span class="math inline">\(\tilde t\)</span> arvoa. Jos havaituksi testisuureeksi saadaan <span class="math inline">\(\tilde t = 7.5\)</span>, niin sininen pinta-ala kuvaa p-arvoa.
 </p>
@@ -1007,9 +1006,9 @@ Kuva 5.4: Kiinteä musta käyrä kuvaa khi-neliöjakauman <span class="math inli
 </div>
 </div>
 <h3>Lähteet<a href="lähteet.html#l%C3%A4hteet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-ross2021" class="csl-entry">
-Ross, Sheldon M. 2021. <em>Introduction to Probability and Statistics for Engineers and Scientists</em>. 6th ed. London, England: Academic Press.
+Ross, Sheldon M. 2021. <em>Introduction to Probability and Statistics for Engineers and Scientists</em>. 6th ed. Academic Press.
 </div>
 </div>
 <div class="footnotes">
