@@ -1,6 +1,71 @@
-p.caption {
-  color: #777;
-  margin-top: 10px;
+/* ------------------------------------------------------------------
+ * Dark theme inspired by Visual Studio Code "Dark+".
+ * The gitbook font/theme menu is disabled in _output.yml, so this is
+ * the only theme readers see.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --bg: #1e1e1e;
+  --bg-sidebar: #252526;
+  --bg-raised: #2d2d2d;
+  --border: #3c3c3c;
+  --fg: #d4d4d4;
+  --fg-muted: #a0a0a0;
+  --fg-heading: #e8e8e8;
+  --link: #4daafc;
+  --accent: #007acc;
+}
+
+/* Page and body */
+div.book,
+.book .book-body,
+.book .book-body .page-wrapper .page-inner section {
+  background: var(--bg);
+}
+.book .book-body,
+.book .book-body .page-wrapper .page-inner section.normal {
+  color: var(--fg);
+}
+.book .book-body .page-wrapper .page-inner section.normal a {
+  color: var(--link);
+}
+.book .book-body .page-wrapper .page-inner section.normal h1,
+.book .book-body .page-wrapper .page-inner section.normal h2,
+.book .book-body .page-wrapper .page-inner section.normal h3,
+.book .book-body .page-wrapper .page-inner section.normal h4,
+.book .book-body .page-wrapper .page-inner section.normal h5,
+.book .book-body .page-wrapper .page-inner section.normal h6 {
+  color: var(--fg-heading);
+  border-color: var(--border);
+}
+.book .book-body .page-wrapper .page-inner section.normal hr {
+  background-color: var(--border);
+}
+.book .book-body .page-wrapper .page-inner section.normal blockquote {
+  color: var(--fg-muted);
+  border-color: var(--border);
+}
+::selection {
+  background: #264f78;
+}
+
+/* Code */
+.book .book-body .page-wrapper .page-inner section.normal pre,
+.book .book-body .page-wrapper .page-inner section.normal div.sourceCode {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.book .book-body .page-wrapper .page-inner section.normal div.sourceCode pre {
+  border: none;
+}
+.book .book-body .page-wrapper .page-inner section.normal code {
+  color: #d7ba7d;
+  background: var(--bg-raised);
+}
+.book .book-body .page-wrapper .page-inner section.normal pre > code {
+  color: var(--fg);
+  background: transparent;
 }
 p code {
   white-space: inherit;
@@ -12,14 +77,215 @@ pre {
 pre code {
   white-space: inherit;
 }
+pre.numberSource code > span > a:first-child::before {
+  left: -0.3em;
+}
 
+/* Tables */
+.book .book-body .page-wrapper .page-inner section.normal table th,
+.book .book-body .page-wrapper .page-inner section.normal table td {
+  border-color: var(--border);
+}
+.book .book-body .page-wrapper .page-inner section.normal table tr {
+  color: var(--fg);
+  background-color: var(--bg);
+  border-color: var(--border);
+}
+.book .book-body .page-wrapper .page-inner section.normal table tr:nth-child(2n) {
+  background-color: #252526;
+}
+.book .book-body .page-wrapper .page-inner section.normal table th {
+  background-color: var(--bg-raised);
+}
+/* Cells given a light background by kableExtra::row_spec() need dark text */
+.book .book-body .page-wrapper .page-inner section.normal table td[style*="background-color"] {
+  color: #1e1e1e;
+}
+
+/* Figures */
+p.caption,
+caption {
+  color: var(--fg-muted);
+  margin-top: 10px;
+}
+.book .book-body .page-wrapper .page-inner section.normal img {
+  border-radius: 4px;
+}
+
+/* Footnotes and search hits */
+.book .book-body .page-wrapper .page-inner section.normal .footnotes {
+  color: var(--fg-muted);
+}
+span.search-highlight {
+  background-color: #613214;
+  color: var(--fg-heading);
+}
+
+/* Top toolbar */
+.book .book-header {
+  color: var(--fg-muted);
+  background: var(--bg);
+}
+.book .book-header.fixed {
+  border-bottom: 1px solid var(--border);
+}
+.book .book-header .btn {
+  color: #858585;
+}
+.book .book-header .btn:hover {
+  color: var(--fg-heading);
+  background: none;
+}
+.book .book-header h1,
+.book .book-header h1 a {
+  color: var(--fg);
+}
+.dropdown-menu {
+  background-color: var(--bg-sidebar);
+  border-color: var(--border);
+}
+.dropdown-menu .button {
+  color: var(--fg);
+}
+
+/* Previous/next arrows */
+.book .book-body .navigation {
+  color: #5a5a5a;
+}
+.book .book-body .navigation:hover {
+  color: var(--fg-heading);
+}
+
+/* Sidebar */
+.book .book-summary {
+  color: var(--fg);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+.book .book-summary ul.summary li a,
+.book .book-summary ul.summary li span {
+  color: #cccccc;
+}
+.book .book-summary ul.summary li.active > a {
+  color: #ffffff;
+  background: #37373d;
+}
+.book .book-summary ul.summary li a:hover {
+  color: #ffffff;
+  background: #2a2d2e;
+  text-decoration: none;
+}
+.book .book-summary ul.summary li.divider {
+  background: var(--border);
+}
+.book .book-summary .book-search {
+  border-bottom: 1px solid var(--border);
+}
+.book .book-summary .book-search input,
+.book .book-summary .book-search input:focus {
+  color: var(--fg);
+  background: #3c3c3c;
+  border: 1px solid #3c3c3c;
+}
+.book .book-summary .book-search input:focus {
+  border-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+ * Course-specific boxes
+ * ------------------------------------------------------------------ */
+
+/* Theorem-type environments: muted tints so the pink and amber boxes
+ * still stand out. Colours follow the VS Code syntax palette. */
+div.definition,
+div.theorem,
+div.example,
+div.remark,
+div.proposition,
+div.exercise {
+  border-left: 3px solid;
+  border-radius: 4px;
+  padding: 0.7em 1.1em;
+  margin: 1.2em 0;
+}
+div.definition > :last-child,
+div.theorem > :last-child,
+div.example > :last-child,
+div.remark > :last-child,
+div.proposition > :last-child,
+div.exercise > :last-child {
+  margin-bottom: 0;
+}
+div.definition {
+  background-color: rgba(86, 156, 214, 0.08);
+  border-left-color: #569cd6;
+}
+div.theorem {
+  background-color: rgba(78, 201, 176, 0.08);
+  border-left-color: #4ec9b0;
+}
+div.example {
+  background-color: rgba(255, 255, 255, 0.035);
+  border-left-color: #6e6e6e;
+}
+.book .book-body .page-wrapper .page-inner section.normal span.definition strong {
+  color: #7fb8e6;
+}
+.book .book-body .page-wrapper .page-inner section.normal span.theorem strong {
+  color: #6fd8c1;
+}
+.book .book-body .page-wrapper .page-inner section.normal span.example strong {
+  color: var(--fg-heading);
+}
+/* Remarks and propositions are both labelled "Huomautus" */
+div.remark,
+div.proposition {
+  background-color: rgba(106, 153, 85, 0.08);
+  border-left-color: #6a9955;
+}
+.book .book-body .page-wrapper .page-inner section.normal span.remark em,
+.book .book-body .page-wrapper .page-inner section.normal span.proposition strong {
+  color: #8fc274;
+}
+div.exercise {
+  background-color: rgba(197, 134, 192, 0.08);
+  border-left-color: #c586c0;
+}
+.book .book-body .page-wrapper .page-inner section.normal span.exercise strong {
+  color: #d7a3d3;
+}
+
+/* Chapter awaiting revision */
 .revision-notice {
-  border-left: 5px solid #e0a800;
-  background-color: #fff8e1;
+  color: #f0e0b8;
+  background-color: rgba(255, 176, 32, 0.14);
+  border-left: 5px solid #ffb020;
+  border-radius: 4px;
   padding: 0.6em 1em;
   margin: 1em 0 1.5em 0;
 }
+.book .book-body .page-wrapper .page-inner section.normal .revision-notice strong {
+  color: #ffc857;
+}
 
-pre.numberSource code > span > a:first-child::before {
-  left: -0.3em;
+/* Business case that opens a chapter */
+.business-case {
+  background-color: rgba(240, 98, 146, 0.14);
+  border-left: 5px solid #f06292;
+  border-radius: 4px;
+  padding: 0.8em 1.2em;
+  margin: 1em 0 1.5em 0;
+}
+.business-case::before {
+  content: "Liiketoimintatapaus";
+  display: block;
+  margin-bottom: 0.4em;
+  font-weight: bold;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f48fb1;
+}
+.business-case > :last-child {
+  margin-bottom: 0;
 }

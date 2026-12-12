@@ -1,5 +1,6 @@
 book_filename: tidaja-book
 new_session: yes # Each chapter compiled separately
+before_chapter_script: "_common.R" # Dark plot theme for every chapter
 delete_merged_file: true
 output_dir: "docs"
 language:

@@ -34,9 +34,9 @@ ggplot() +
   xlab("x") +
   ylab("f(x)") +
   geom_segment(aes(x = mean_exp, xend = mean_exp, y = 0,
-                   yend = dexp(mean_exp, lambda)), linetype = "dashed", color = "red") +
+                   yend = dexp(mean_exp, lambda)), linetype = "dashed", color = "tomato") +
   geom_segment(aes(x = median_exp, xend = median_exp, y = 0,
-                   yend = dexp(median_exp, lambda)), color = "blue")
+                   yend = dexp(median_exp, lambda)), color = "dodgerblue")
 ```
 
 
@@ -374,7 +374,7 @@ salary_two <- tibble::tibble(id = company, salary = c(salary_data1, salary_data2
   mutate(rank = rank(salary))
 
 salary_to_table <- salary_two %>%
-  mutate(rank = kableExtra::cell_spec(rank, color = ifelse((1:(n + m)) <= n, "hotpink", "black")))
+  mutate(rank = kableExtra::cell_spec(rank, color = ifelse((1:(n + m)) <= n, "hotpink", "#d4d4d4")))
 names(salary_to_table) <- c("ID", "Palkka", "Palkan sija")
 
 knitr::kable(

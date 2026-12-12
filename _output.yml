@@ -1,8 +1,13 @@
 bookdown::gitbook:
   css: style.css
+  highlight: vscode-dark.theme
   toc_depth: 2
   config:
     sharing: false
+    # Removes the font/theme menu so the dark theme is always used
+    fontsettings: null
+    search: false
+    info: false
     toc:
       before: |
         <li><a href="https://mycourses.aalto.fi/course/view.php?id=48142" target="blank">ISM-C1002</a></li>

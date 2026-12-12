@@ -325,8 +325,8 @@ par(mar = c(4, 4, .1, .1))
 df |>
   filter(perm == "perm1") |>
   ggplot(aes(x = rsq)) +
-  geom_histogram(position = "identity", alpha = 0.2, fill = "blue") +
-  geom_vline(xintercept = rsq_perm_quantile, linetype = "dashed", color = "blue") +
+  geom_histogram(position = "identity", alpha = 0.4, fill = "dodgerblue") +
+  geom_vline(xintercept = rsq_perm_quantile, linetype = "dashed", color = "dodgerblue") +
   ylab("Määrä") +
   xlab(expression(R^2)) +
   xlim(xlims[1], 1) +
@@ -335,8 +335,8 @@ df |>
 df |>
   filter(perm == "perm2") |>
   ggplot(aes(x = rsq)) +
-  geom_histogram(position = "identity", alpha = 0.2, fill = "red") +
-  geom_vline(xintercept = rsq_perm_quantile2, linetype = "dashed", color = "red") +
+  geom_histogram(position = "identity", alpha = 0.4, fill = "tomato") +
+  geom_vline(xintercept = rsq_perm_quantile2, linetype = "dashed", color = "tomato") +
   ylab("Määrä") +
   xlab(expression(R^2)) +
   xlim(xlims[1], 1) +
@@ -347,10 +347,10 @@ df |>
 
 ```{r, oneperm, fig.cap="(ref:oneperm)", message=FALSE, echo=FALSE, warning=FALSE}
 ggplot(df, aes(x = rsq, fill = perm)) +
-  geom_histogram(position = "identity", alpha = 0.2) +
-  geom_vline(xintercept = rsq_perm_quantile, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = rsq_perm_quantile2, linetype = "dashed", color = "red") +
-  scale_fill_manual(values = c("perm1" = "blue", "perm2" = "red")) +
+  geom_histogram(position = "identity", alpha = 0.4) +
+  geom_vline(xintercept = rsq_perm_quantile, linetype = "dashed", color = "dodgerblue") +
+  geom_vline(xintercept = rsq_perm_quantile2, linetype = "dashed", color = "tomato") +
+  scale_fill_manual(values = c("perm1" = "dodgerblue", "perm2" = "tomato")) +
   ylab("Määrä") +
   xlab(expression(R^2)) +
   theme(legend.position = "none") +
@@ -421,7 +421,7 @@ ggplot(df) +
   theme(axis.text.x = element_blank(),
         axis.ticks.x=element_blank(),
         legend.position = "none") +
-  scale_colour_manual(values = c("in" = "skyblue", "out" = "red"))
+  scale_colour_manual(values = c("in" = "skyblue", "out" = "tomato"))
   
 ```
 
@@ -556,8 +556,8 @@ par(mar = c(4, 4, .1, .1))
 df |>
   filter(boot == "boot1") |>
   ggplot(aes(x = beta)) +
-  geom_histogram(position = "identity", alpha = 0.2, fill = "blue") +
-  geom_vline(xintercept = boot_ci, linetype = "dashed", color = "blue") +
+  geom_histogram(position = "identity", alpha = 0.4, fill = "dodgerblue") +
+  geom_vline(xintercept = boot_ci, linetype = "dashed", color = "dodgerblue") +
   ylab("Määrä") +
   xlab(expression(hat(beta)[2])) +
   xlim(xlims[1], xlims[2]) +
@@ -566,8 +566,8 @@ df |>
 df |>
   filter(boot == "boot2") |>
   ggplot(aes(x = beta)) +
-  geom_histogram(position = "identity", alpha = 0.2, fill = "red") +
-  geom_vline(xintercept = boot_ci2, linetype = "dashed", color = "red") +
+  geom_histogram(position = "identity", alpha = 0.4, fill = "tomato") +
+  geom_vline(xintercept = boot_ci2, linetype = "dashed", color = "tomato") +
   ylab("Määrä") +
   xlab(expression(hat(beta)[2])) +
   xlim(xlims[1], xlims[2]) +
@@ -578,10 +578,10 @@ df |>
 
 ```{r, oneboot, fig.cap="(ref:oneboot)", message=FALSE, echo=FALSE, warning=FALSE}
 ggplot(df, aes(x = beta, fill = boot)) +
-  geom_histogram(position = "identity", alpha = 0.2) +
-  geom_vline(xintercept = boot_ci, linetype = "dashed", color = "blue") +
-  geom_vline(xintercept = boot_ci2, linetype = "dashed", color = "red") +
-  scale_fill_manual(values = c("boot1" = "blue", "boot2" = "red")) +
+  geom_histogram(position = "identity", alpha = 0.4) +
+  geom_vline(xintercept = boot_ci, linetype = "dashed", color = "dodgerblue") +
+  geom_vline(xintercept = boot_ci2, linetype = "dashed", color = "tomato") +
+  scale_fill_manual(values = c("boot1" = "dodgerblue", "boot2" = "tomato")) +
   ylab("Määrä") +
   xlab(expression(hat(beta)[2])) +
   theme(legend.position = "none") +
